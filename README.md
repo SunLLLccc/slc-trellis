@@ -7,9 +7,26 @@
 </p>
 
 <p align="center">
-<strong>An out-of-the-box engineering framework for AI coding.</strong><br/>
-<sub>AI writes code fast, but every session it starts from scratch — no memory of your project, your conventions, or your team's requirements. Trellis persists specs, tasks, and memory into your repo, so any coding agent works to your engineering standards.</sub>
+<strong>slc-trellis — an independently maintained Trellis distribution.</strong><br/>
+<sub>Stronger PRD pressure-testing, an optional visual brainstorming companion, and Java-focused project specs while preserving the upstream <code>.trellis/</code> protocol.</sub>
 </p>
+
+## Upstream and Attribution
+
+`slc-trellis` is an independent distribution based on the open-source [mindfold-ai/Trellis](https://github.com/mindfold-ai/Trellis) project. It is not the official Trellis package and is not affiliated with Mindfold. Trellis remains available under AGPL-3.0; this distribution retains the upstream license and attribution.
+
+The repository is structured for sustainable upstream synchronization: keep the official project as the `upstream` Git remote, keep this distribution as `origin`, and merge upstream releases without renaming the compatible `.trellis/` data model.
+
+## What slc-trellis Changes
+
+| Area | slc-trellis behavior |
+| --- | --- |
+| Distribution | npm package `slc-trellis`, commands `slc-trellis` and `slctl`; it does not claim `trellis` or `tl`. |
+| PRD quality | Adds the independent `trellis-prd-grill` skill. Complex tasks must pressure-test the converged PRD; lightweight tasks may skip it. The skill is not run inside brainstorm. |
+| Visual planning | Adds `slctl companion start/status/stop`, a local optional Visual Companion stored under `.trellis/.runtime/visual-companion`. |
+| Java + Vue specs | Adds `java-vue-enterprise`, distilled from a real Java 21/Spring Boot 3 Maven multi-module and Vue 3/Vite project with private and product-specific details removed. |
+| Flink specs | Adds `flink-java-streaming` for Flink 1.20 LTS, Java 11, Maven, and DataStream production practices. |
+| Marketplace | Defaults template lookup to this repository's `slc-marketplace/index.json`; `--registry` remains available for overrides. |
 
 <p align="center">
 <a href="./README_CN.md">简体中文</a> •
@@ -54,14 +71,18 @@
 ## Quick Start
 
 ```bash
-# 1. Install Trellis
-npm install -g @mindfoldhq/trellis@latest
+# 1. Install slc-trellis
+npm install -g slc-trellis
 
 # 2. Initialize in your repo
-trellis init -u your-name
+slc-trellis init -u your-name
 
 # 3. Or initialize with the platforms you actually use
-trellis init --cursor --opencode --codex -u your-name
+slc-trellis init --cursor --opencode --codex -u your-name
+
+# 4. Select one of the bundled Java spec templates
+slc-trellis init --template java-vue-enterprise -u your-name
+# or: slc-trellis init --template flink-java-streaming -u your-name
 ```
 
 See the [Quick Start](https://docs.trytrellis.app/start/install-and-first-task) and [Supported Platforms](https://docs.trytrellis.app/advanced/multi-platform) guides for setup details.
@@ -71,7 +92,7 @@ See the [Quick Start](https://docs.trytrellis.app/start/install-and-first-task) 
 The workflow is simple:
 
 1. **Describe what you want** in natural language.
-2. **Brainstorm** with the AI one question at a time until the PRD is clear, then implementation begins.
+2. **Brainstorm** with the AI one question at a time until the PRD is clear. Complex tasks then hand off to `trellis-prd-grill`; visual tasks can optionally use `slctl companion start`.
 3. **Let it run** — the AI calls Trellis Implement and auto-checks the result against specs, lint, type-check, and tests.
 4. **Type `/trellis:finish-work`** when the work is done or the session context fills up. Trellis archives the task and updates journals.
 

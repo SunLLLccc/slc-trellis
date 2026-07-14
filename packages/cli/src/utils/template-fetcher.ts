@@ -16,9 +16,9 @@ import { toPosix } from "./posix.js";
 // =============================================================================
 
 export const TEMPLATE_INDEX_URL =
-  "https://raw.githubusercontent.com/mindfold-ai/marketplace/main/index.json";
+  "https://raw.githubusercontent.com/SunLLLccc/slc-trellis/main/slc-marketplace/index.json";
 
-const TEMPLATE_REPO = "gh:mindfold-ai/marketplace";
+const TEMPLATE_REPO = "gh:SunLLLccc/slc-trellis/slc-marketplace";
 
 /** Map template type to installation path */
 const INSTALL_PATHS: Record<string, string> = {

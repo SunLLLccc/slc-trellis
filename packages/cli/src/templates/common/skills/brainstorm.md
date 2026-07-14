@@ -49,6 +49,7 @@ Use a concise title from the user's request. Use a slug without a date prefix. `
 6. After each user answer, update `prd.md` before continuing.
 7. For complex tasks, create or update `design.md` and `implement.md` before implementation starts.
 8. Before final review or `task.py start`, run the PRD convergence pass below.
+9. For complex tasks, hand the converged PRD to the `trellis-prd-grill` skill. Lightweight tasks may skip this gate.
 
 Do not invent a project-specific product/spec hierarchy. If the repository already has product, domain, or spec docs, use them. If it does not, proceed with the evidence that exists.
 
@@ -166,3 +167,15 @@ Before declaring planning ready:
 - The user has reviewed the final planning artifacts or explicitly approved proceeding.
 
 Do not start implementation until the user approves or asks for implementation.
+
+## Visual Companion
+
+When requirements involve UI, information architecture, interaction flows, or visual comparison, offer the **Visual Companion** as an optional live canvas. Start it with:
+
+```bash
+slctl companion start
+```
+
+Use the companion to externalize diagrams, wireframes, alternatives, and decisions while keeping `prd.md` authoritative. Check it with `slctl companion status` and stop it with `slctl companion stop`. The companion supports brainstorming; it never replaces requirements or approval.
+
+For complex tasks, brainstorming is complete only after `trellis-prd-grill` passes against the final PRD digest. If the PRD changes afterward, the grill is stale and must run again. Do not run the grill inside this skill; hand off to the separate skill.

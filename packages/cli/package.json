@@ -1,13 +1,13 @@
 {
-  "name": "@mindfoldhq/trellis",
-  "version": "0.6.6",
-  "description": "AI capabilities grow like ivy — Trellis provides the structure to guide them along a disciplined path",
+  "name": "slc-trellis",
+  "version": "0.6.6-slc.1",
+  "description": "An independent Trellis distribution with PRD grilling, visual brainstorming, and Java-focused spec templates",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "trellis": "./bin/trellis.js",
-    "tl": "./bin/trellis.js"
+    "slc-trellis": "./bin/trellis.js",
+    "slctl": "./bin/trellis.js"
   },
   "publishConfig": {
     "access": "public"
@@ -85,6 +85,6 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/mindfold-ai/trellis.git"
+    "url": "https://github.com/SunLLLccc/slc-trellis.git"
   }
 }
