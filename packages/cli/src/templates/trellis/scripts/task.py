@@ -43,6 +43,7 @@ from common.active_task import (
     set_active_task,
 )
 from common.io import read_json, write_json
+from common.prd_grill import validate_start_gate
 from common.task_utils import resolve_task_dir, run_task_hooks
 from common.tasks import iter_active_tasks, children_progress
 
@@ -91,6 +92,21 @@ def cmd_start(args: argparse.Namespace) -> int:
         task_dir = str(full_path)
 
     task_json_path = full_path / FILE_TASK_JSON
+
+    if task_json_path.is_file():
+        gate_data = read_json(task_json_path)
+        if isinstance(gate_data, dict):
+            gate_ok, gate_error = validate_start_gate(full_path, gate_data)
+            if not gate_ok:
+                print(
+                    colored(f"Error: PRD Grill gate failed: {gate_error}", Colors.RED),
+                    file=sys.stderr,
+                )
+                print(
+                    "Run prd_grill.py status <task> --json for details.",
+                    file=sys.stderr,
+                )
+                return 1
 
     if not resolve_context_key():
         # Degraded mode: no session identity available.

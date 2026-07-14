@@ -54,6 +54,22 @@ describe("loadTaskRecord / writeTaskRecord", () => {
     expect(loaded).toEqual(record);
   });
 
+  it("round-trips optional PRD Grill state without making it canonical", () => {
+    const dir = path.join(tmp, "05-13-grilled");
+    const record = emptyTaskRecord({ id: "grilled", name: "grilled" });
+    record.prd_grill = {
+      required: true,
+      status: "passed",
+      prd_digest: `sha256:${"b".repeat(64)}`,
+      review_path: "research/prd-grill.md",
+      completed_at: "2026-07-14T00:00:00Z",
+    };
+    writeTaskRecord({ taskDir: dir, record });
+    expect(loadTaskRecord({ taskDir: dir }).prd_grill).toEqual(
+      record.prd_grill,
+    );
+  });
+
   it("loadTaskRecord rejects incomplete on-disk records instead of defaulting fields", () => {
     const dir = path.join(tmp, "05-13-incomplete");
     fs.mkdirSync(dir, { recursive: true });

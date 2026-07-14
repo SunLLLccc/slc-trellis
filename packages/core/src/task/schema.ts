@@ -10,6 +10,21 @@
  * services) should depend on this type instead of redefining their own
  * task.json shape.
  */
+export type PrdGrillStatus =
+  | "required"
+  | "running"
+  | "passed"
+  | "skipped"
+  | "stale";
+
+export interface PrdGrillState {
+  required: boolean;
+  status: PrdGrillStatus;
+  prd_digest: string | null;
+  review_path: string;
+  completed_at: string | null;
+}
+
 export interface TrellisTaskRecord {
   id: string;
   name: string;
@@ -35,6 +50,8 @@ export interface TrellisTaskRecord {
   relatedFiles: string[];
   notes: string;
   meta: Record<string, unknown>;
+  /** Optional slc-trellis planning extension; absent on upstream/legacy tasks. */
+  prd_grill?: PrdGrillState;
 }
 
 /**
@@ -146,7 +163,46 @@ function parseTaskRecord(input: unknown): TrellisTaskRecord {
     const value = (input as Record<string, unknown>)[field];
     assignField(out, field, value);
   }
+  if ("prd_grill" in input) {
+    out.prd_grill = parsePrdGrillState(input.prd_grill);
+  }
   return out;
+}
+
+function parsePrdGrillState(input: unknown): PrdGrillState {
+  if (!isPlainObject(input)) {
+    throw new Error("task.prd_grill must be a JSON object");
+  }
+  const { required, status, prd_digest, review_path, completed_at } = input;
+  if (typeof required !== "boolean") {
+    throw new Error("task.prd_grill.required must be a boolean");
+  }
+  if (
+    !["required", "running", "passed", "skipped", "stale"].includes(
+      String(status),
+    )
+  ) {
+    throw new Error("task.prd_grill.status is invalid");
+  }
+  if (required && status === "skipped") {
+    throw new Error("a required PRD Grill cannot be skipped");
+  }
+  if (prd_digest !== null && typeof prd_digest !== "string") {
+    throw new Error("task.prd_grill.prd_digest must be a string or null");
+  }
+  if (typeof review_path !== "string") {
+    throw new Error("task.prd_grill.review_path must be a string");
+  }
+  if (completed_at !== null && typeof completed_at !== "string") {
+    throw new Error("task.prd_grill.completed_at must be a string or null");
+  }
+  return {
+    required,
+    status: status as PrdGrillStatus,
+    prd_digest,
+    review_path,
+    completed_at,
+  };
 }
 
 function assignField(

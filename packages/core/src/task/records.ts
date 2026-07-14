@@ -75,6 +75,9 @@ export function writeTaskRecord(options: WriteTaskRecordOptions): void {
   for (const field of TASK_RECORD_FIELD_ORDER) {
     out[field] = recordBag[field];
   }
+  if (record.prd_grill !== undefined) {
+    out.prd_grill = record.prd_grill;
+  }
   if (existing) {
     for (const key of Object.keys(existing)) {
       if (!(key in out)) {

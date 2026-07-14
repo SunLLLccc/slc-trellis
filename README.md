@@ -1,170 +1,145 @@
-<p align="center">
-<picture>
-<source srcset="assets/trellis.png" media="(prefers-color-scheme: dark)">
-<source srcset="assets/trellis.png" media="(prefers-color-scheme: light)">
-<img src="assets/trellis.png" alt="Trellis Logo" width="500" style="image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges;">
-</picture>
-</p>
+# slc-trellis
 
-<p align="center">
-<strong>slc-trellis — an independently maintained Trellis distribution.</strong><br/>
-<sub>Stronger PRD pressure-testing, an optional visual brainstorming companion, and Java-focused project specs while preserving the upstream <code>.trellis/</code> protocol.</sub>
-</p>
+`slc-trellis` 是基于 [mindfold-ai/Trellis](https://github.com/mindfold-ai/Trellis) 二次开发、可持续同步上游的独立发行版。
 
-## Upstream and Attribution
+本仓库只介绍 `slc-trellis` 的差异能力。Trellis 的基础概念、完整工作流和平台支持请阅读[上游项目文档](https://docs.trytrellis.app/)。
 
-`slc-trellis` is an independent distribution based on the open-source [mindfold-ai/Trellis](https://github.com/mindfold-ai/Trellis) project. It is not the official Trellis package and is not affiliated with Mindfold. Trellis remains available under AGPL-3.0; this distribution retains the upstream license and attribution.
+> 本项目不是 Trellis 官方发行版，也不隶属于 Mindfold。项目继续遵循 [AGPL-3.0-only](./LICENSE)，保留上游版权、许可证和源码开放义务。
 
-The repository is structured for sustainable upstream synchronization: keep the official project as the `upstream` Git remote, keep this distribution as `origin`, and merge upstream releases without renaming the compatible `.trellis/` data model.
+## 主要改动
 
-## What slc-trellis Changes
+### 独立发行与兼容性
 
-| Area | slc-trellis behavior |
-| --- | --- |
-| Distribution | npm package `slc-trellis`, commands `slc-trellis` and `slctl`; it does not claim `trellis` or `tl`. |
-| PRD quality | Adds the independent `trellis-prd-grill` skill. Complex tasks must pressure-test the converged PRD; lightweight tasks may skip it. The skill is not run inside brainstorm. |
-| Visual planning | Adds `slctl companion start/status/stop`, a local optional Visual Companion stored under `.trellis/.runtime/visual-companion`. |
-| Java + Vue specs | Adds `java-vue-enterprise`, distilled from a real Java 21/Spring Boot 3 Maven multi-module and Vue 3/Vite project with private and product-specific details removed. |
-| Flink specs | Adds `flink-java-streaming` for Flink 1.20 LTS, Java 11, Maven, and DataStream production practices. |
-| Marketplace | Defaults template lookup to this repository's `slc-marketplace/index.json`; `--registry` remains available for overrides. |
+- npm 包名：`slc-trellis`
+- 主命令：`slc-trellis`
+- 短命令：`slctl`
+- 不注册 `trellis` 或 `tl`，可与官方版本同时安装
+- 项目协议目录继续使用 `.trellis/`，保留任务、Spec、工作区和迁移兼容性
+- 版本采用 `<上游版本>-slc.<修订号>`，当前基于 Trellis `0.6.6`
+- Git 约定：`upstream` 指向官方 Trellis，`origin` 指向本发行版
 
-<p align="center">
-<a href="./README_CN.md">简体中文</a> •
-<a href="https://docs.trytrellis.app/">Docs</a> •
-<a href="https://docs.trytrellis.app/start/install-and-first-task">Quick Start</a> •
-<a href="https://docs.trytrellis.app/advanced/multi-platform">Supported Platforms</a> •
-<a href="https://docs.trytrellis.app/start/real-world-scenarios">Use Cases</a>
-</p>
+### PRD 压力测试
 
-<p align="center">
-<a href="https://www.npmjs.com/package/@mindfoldhq/trellis"><img src="https://img.shields.io/npm/v/@mindfoldhq/trellis.svg?style=flat-square&color=2563eb" alt="npm version" /></a>
-<a href="https://www.npmjs.com/package/@mindfoldhq/trellis"><img src="https://img.shields.io/npm/dw/@mindfoldhq/trellis?style=flat-square&color=cb3837&label=downloads" alt="npm downloads" /></a>
-<a href="https://github.com/mindfold-ai/Trellis/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-16a34a.svg?style=flat-square" alt="license" /></a>
-<a href="https://github.com/mindfold-ai/Trellis/stargazers"><img src="https://img.shields.io/github/stars/mindfold-ai/Trellis?style=flat-square&color=eab308" alt="stars" /></a>
-<a href="https://docs.trytrellis.app/"><img src="https://img.shields.io/badge/docs-trytrellis.app-0f766e?style=flat-square" alt="docs" /></a>
-<a href="https://discord.com/invite/tWcCZ3aRHc"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-<a href="https://github.com/mindfold-ai/Trellis/issues"><img src="https://img.shields.io/github/issues/mindfold-ai/Trellis?style=flat-square&color=e67e22" alt="open issues" /></a>
-<a href="https://github.com/mindfold-ai/Trellis/pulls"><img src="https://img.shields.io/github/issues-pr/mindfold-ai/Trellis?style=flat-square&color=9b59b6" alt="open PRs" /></a>
-<a href="https://deepwiki.com/mindfold-ai/Trellis"><img src="https://img.shields.io/badge/Ask-DeepWiki-blue?style=flat-square" alt="Ask DeepWiki" /></a>
-<a href="https://chatgpt.com/?q=Explain+the+project+mindfold-ai/Trellis+on+GitHub"><img src="https://img.shields.io/badge/Ask-ChatGPT-74aa9c?style=flat-square&logo=openai&logoColor=white" alt="Ask ChatGPT" /></a>
-</p>
+新增独立的 `trellis-prd-grill` Skill，用于对 brainstorm 生成的 PRD 做压力测试：
 
-<p align="center">
-<img src="assets/trellis-demo.gif" alt="Trellis workflow demo" width="100%">
-</p>
+- 复杂任务强制执行，轻量任务可在用户明确拒绝后跳过
+- 检查目标、角色、范围、约束、依赖、失败恢复、可观测性和验收条件
+- 一次只追问一个最高风险问题，并给出推荐答案和取舍
+- 结果回写同一份 `prd.md`，审查记录写入 `research/prd-grill.md`
+- `task.json.prd_grill` 保存 required/running/passed/skipped/stale 状态
+- 使用规范化 SHA-256 摘要检测 PRD 变更；已通过的 PRD 被修改后自动失效
+- `task.py start` 对已启用的 Grill 状态 fail-closed，未通过不得进入实现阶段
 
-## Why Trellis?
+`trellis-brainstorm` 只负责编排和验证门禁，不在内部执行 Grill 访谈。
 
-| Capability | What it changes |
-| --- | --- |
-| **Auto-injected specs** | Write conventions once in `.trellis/spec/`, then let Trellis inject the relevant context into each session instead of repeating yourself. |
-| **Task-centered workflow** | Keep PRDs, implementation context, review context, and task status in `.trellis/tasks/` so AI work stays structured. |
-| **Project memory** | Journals in `.trellis/workspace/` preserve what happened last time, so each new session starts with real context. |
-| **Team-shared standards** | Specs live in the repo, so one person's hard-won workflow or rule can benefit the whole team. |
-| **Multi-platform setup** | Bring the same Trellis structure to 17 AI coding platforms instead of rebuilding your workflow per tool. |
+### Visual Companion 视觉伴侣
 
-## Prerequisites:
-
-- **Node.js** >= 18
-- **Python** >= 3.9
-
-## Quick Start
+brainstorm 可在用户明确同意后启动本地视觉伴侣，用于线框图、架构关系、流程和方案并排比较。
 
 ```bash
-# 1. Install slc-trellis
-npm install -g slc-trellis
-
-# 2. Initialize in your repo
-slc-trellis init -u your-name
-
-# 3. Or initialize with the platforms you actually use
-slc-trellis init --cursor --opencode --codex -u your-name
-
-# 4. Select one of the bundled Java spec templates
-slc-trellis init --template java-vue-enterprise -u your-name
-# or: slc-trellis init --template flink-java-streaming -u your-name
+slctl companion start --json
+slctl companion status --json
+slctl companion screen --file screen.json --json
+slctl companion stop --json
 ```
 
-See the [Quick Start](https://docs.trytrellis.app/start/install-and-first-task) and [Supported Platforms](https://docs.trytrellis.app/advanced/multi-platform) guides for setup details.
+运行时特性：
 
-## How to Use
+- 默认只监听 loopback；非本地绑定必须显式传入 `--allow-remote`
+- 会话隔离在 `.trellis/.runtime/visual-companion/<session-id>/`
+- 支持结构化画面、可点击选项、JSONL 事件、心跳和 30 分钟空闲退出
+- HTML 内容统一转义，不接受页面注入的原始脚本
+- 运行失败时降级为纯文本 brainstorm，不阻塞 PRD
+- 普通画面和点击事件不提交 Git
 
-The workflow is simple:
+只有用户确认需要长期保存的视觉材料才导出到任务目录：
 
-1. **Describe what you want** in natural language.
-2. **Brainstorm** with the AI one question at a time until the PRD is clear. Complex tasks then hand off to `trellis-prd-grill`; visual tasks can optionally use `slctl companion start`.
-3. **Let it run** — the AI calls Trellis Implement and auto-checks the result against specs, lint, type-check, and tests.
-4. **Type `/trellis:finish-work`** when the work is done or the session context fills up. Trellis archives the task and updates journals.
+```bash
+slctl companion export \
+  --task .trellis/tasks/<task-dir> \
+  --name architecture \
+  --json
+```
 
-## How It Works
+导出结果位于 `research/visuals/`，同时生成来源元数据。
 
-Trellis runs a 4-phase loop with auto-invoked skills and sub-agents:
+### Java + Vue 企业项目 Spec Template
 
-1. **Plan** — `trellis-brainstorm` walks through requirements one question at a time and writes `prd.md`. Research-heavy items go to a `trellis-research` sub-agent. The result is curated specs + research files referenced from `implement.jsonl` / `check.jsonl`.
-2. **Implement** — a `trellis-implement` sub-agent writes code from the PRD with the curated context auto-injected, no git commit.
-3. **Verify** — a `trellis-check` sub-agent reviews the diff against specs and runs lint, type-check, and tests, self-fixing where it can.
-4. **Finish** — a final check runs, then `trellis-update-spec` promotes new learnings back into `.trellis/spec/` so the next session starts smarter.
+模板 ID：`java-vue-enterprise`
 
-## Resources
+模板从 `/Users/sunlc/my_workspace/dsp` 的通用工程实践中提炼，已排除 DSP 产品语义、私有地址、凭据和领域专属流程。基线包括：
 
-| Need                            | Link                                                                           |
-| ------------------------------- | ------------------------------------------------------------------------------ |
-| Install Trellis in a repo       | [Quick Start](https://docs.trytrellis.app/start/install-and-first-task)        |
-| Understand platform differences | [Supported Platforms](https://docs.trytrellis.app/advanced/multi-platform)     |
-| See the workflow in practice    | [Real-World Scenarios](https://docs.trytrellis.app/start/real-world-scenarios) |
-| Start from spec templates       | [Spec Templates](https://docs.trytrellis.app/templates/specs-index)            |
-| Track releases                  | [Changelog](https://docs.trytrellis.app/changelog)                             |
+- Java 21、Spring Boot 3、Maven 多模块
+- Vue 3、Vite、Element Plus、Pinia、Vue Router、Axios、Vitest
+- 后端模块边界、DTO/API 契约、异常、日志、数据库访问与测试
+- 前端 API、路由、状态、组件和错误处理规范
+- 跨层变更、质量检查和联调清单
+- Dynamic-DS、Druid、Dubbo、MongoDB 作为可选章节
 
-## FAQ
+### Flink Java Streaming Spec Template
 
-<details>
-<summary><strong>How is Trellis different from <code>CLAUDE.md</code>, <code>AGENTS.md</code>, or <code>.cursorrules</code>?</strong></summary>
+模板 ID：`flink-java-streaming`
 
-Those files are useful entry points, but they tend to become monolithic. Trellis adds scoped specs, task PRDs, workflow gates, workspace memory, and platform-aware generated files around them.
+基线为 Apache Flink 1.20 LTS、Java 11、Maven 和 DataStream API，覆盖：
 
-</details>
+- source/operator/sink 分层与稳定 Operator UID
+- 事件时间、Watermark、迟到数据和空闲分区
+- keyed/operator state、TTL、Checkpoint 和 Savepoint
+- 反压、重启、恢复和端到端一致性
+- 序列化兼容、连接器依赖和部署检查
+- Test Harness、MiniCluster 与集成测试
 
-<details>
-<summary><strong>Is Trellis only for Claude Code?</strong></summary>
+首版不承诺覆盖 Flink 2.x、完整 Flink SQL、批处理或 CDC 平台建设。
 
-No. Trellis is a project layer that works across multiple coding agents and IDEs.
+## 使用模板
 
-</details>
+默认模板索引由独立仓库 [slc-trellis-marketplace](https://github.com/SunLLLccc/slc-trellis-marketplace) 维护。
 
-<details>
-<summary><strong>Is Trellis for solo developers or teams?</strong></summary>
+```bash
+slc-trellis init --template java-vue-enterprise -u your-name
 
-Both. Solo developers use it for memory and repeatable workflow. Teams get the larger benefit: shared standards, task boundaries, reviewable context, and platform portability.
+slc-trellis init --template flink-java-streaming -u your-name
+```
 
-</details>
+也可以通过 `--registry` 指定其他兼容 Trellis Marketplace：
 
-<details>
-<summary><strong>Do I have to write every spec file manually?</strong></summary>
+```bash
+slc-trellis init \
+  --registry gh:your-org/your-marketplace \
+  --template your-template \
+  -u your-name
+```
 
-No. Many teams start by letting AI draft specs from existing code and then tighten the important parts by hand. Trellis works best when you keep the high-signal rules explicit and versioned.
+## 从源码开发
 
-</details>
+```bash
+pnpm install
+pnpm build
+pnpm test
+```
 
-<details>
-<summary><strong>Can teams use this without constant conflicts?</strong></summary>
+本地运行 CLI：
 
-Yes. Personal workspace journals stay separate per developer, while shared specs and tasks stay in the repo where they can be reviewed and improved like any other project artifact.
+```bash
+node packages/cli/bin/trellis.js --help
+```
 
-</details>
+## 同步上游
 
-## Star History
+```bash
+pnpm sync:upstream upstream/main
+pnpm build
+pnpm lint
+pnpm typecheck
+pnpm test
+```
 
-[![Star History Chart](https://api.star-history.com/svg?repos=mindfold-ai/Trellis&type=Date)](https://star-history.com/#mindfold-ai/Trellis&Date)
+脚本会创建独立同步分支并以不自动提交的方式合并。详细冲突审计和双版本约定见 [UPSTREAM.md](./UPSTREAM.md)。上游合并完成全量回归、现有 Trellis 项目接管和回退验证后，才能进入发行分支；不得改写已公开的发行历史。
 
-## Community & Resources
+## 上游与许可证
 
-- [Official Docs](https://docs.trytrellis.app/)
-- [GitHub Issues](https://github.com/mindfold-ai/Trellis/issues)
-- [Discord](https://discord.com/invite/tWcCZ3aRHc)
-- [Tech Blog](https://docs.trytrellis.app/blog)
+- 上游源码：[mindfold-ai/Trellis](https://github.com/mindfold-ai/Trellis)
+- 上游文档：[docs.trytrellis.app](https://docs.trytrellis.app/)
+- 本项目许可证：[AGPL-3.0-only](./LICENSE)
 
-<p align="center">
-<a href="https://github.com/mindfold-ai/Trellis">Official Repository</a> •
-<a href="https://github.com/mindfold-ai/Trellis/blob/main/LICENSE">AGPL-3.0 License</a> •
-Built by <a href="https://github.com/mindfold-ai">Mindfold</a>
-</p>
+`slc-trellis` 保留上游 `.trellis/` 协议和大量基础实现；上述链接是理解基础功能和原始设计的权威入口。

@@ -6,6 +6,8 @@
 export type {
   TrellisTaskRecord,
   TaskRecordField,
+  PrdGrillState,
+  PrdGrillStatus,
 } from "./schema.js";
 
 export {

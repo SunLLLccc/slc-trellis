@@ -6,7 +6,7 @@ import inquirer from "inquirer";
 
 import { DIR_NAMES, FILE_NAMES, PATHS } from "../constants/paths.js";
 import type { AITool } from "../types/ai-tools.js";
-import { VERSION, PACKAGE_NAME } from "../constants/version.js";
+import { PACKAGE_NAME, VERSION } from "../constants/version.js";
 import {
   getMigrationsForVersion,
   getAllMigrations,
@@ -1288,6 +1288,7 @@ function createFullBackup(cwd: string): string | null {
 function updateVersionFile(cwd: string): void {
   const versionPath = path.join(cwd, DIR_NAMES.WORKFLOW, ".version");
   fs.writeFileSync(versionPath, VERSION);
+  fs.writeFileSync(path.join(cwd, DIR_NAMES.WORKFLOW, ".slc-version"), VERSION);
 }
 
 /**

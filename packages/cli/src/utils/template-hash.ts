@@ -263,6 +263,7 @@ export function getModificationStatus(
 const EXCLUDE_FROM_HASH = [
   ".template-hashes.json", // Hash file itself
   ".version", // Version file
+  ".slc-version", // slc-trellis distribution version
   ".gitignore", // Git ignore files
   ".developer", // Developer identity file
   "workspace/", // Workspace files (user data)

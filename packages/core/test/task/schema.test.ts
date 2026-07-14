@@ -140,4 +140,24 @@ describe("taskRecordSchema", () => {
     });
     expect("legacy_field" in parsed).toBe(false);
   });
+
+  it("parses and validates the optional PRD Grill extension", () => {
+    const parsed = taskRecordSchema.parse({
+      ...emptyTaskRecord({ id: "grilled" }),
+      prd_grill: {
+        required: true,
+        status: "passed",
+        prd_digest: `sha256:${"a".repeat(64)}`,
+        review_path: "research/prd-grill.md",
+        completed_at: "2026-07-14T00:00:00Z",
+      },
+    });
+    expect(parsed.prd_grill?.status).toBe("passed");
+    expect(() =>
+      taskRecordSchema.parse({
+        ...emptyTaskRecord(),
+        prd_grill: { required: true, status: "skipped" },
+      }),
+    ).toThrow(/required PRD Grill cannot be skipped/);
+  });
 });

@@ -1123,11 +1123,11 @@ export async function init(options: InitOptions): Promise<void> {
   );
 
   // Generate ASCII art banner dynamically using FIGlet "Rebel" font
-  const banner = figlet.textSync("Trellis", { font: "Rebel" });
+  const banner = figlet.textSync("slc-trellis", { font: "Small" });
   console.log(chalk.cyan(`\n${banner.trimEnd()}`));
   console.log(
     chalk.gray(
-      "\n   All-in-one AI framework & toolkit for Claude Code & Cursor\n",
+      "\n   可持续同步 Trellis 上游的独立工作流发行版\n",
     ),
   );
 
@@ -1927,6 +1927,10 @@ export async function init(options: InitOptions): Promise<void> {
     // Write version file for update tracking
     const versionPath = path.join(cwd, DIR_NAMES.WORKFLOW, ".version");
     fs.writeFileSync(versionPath, VERSION);
+    fs.writeFileSync(
+      path.join(cwd, DIR_NAMES.WORKFLOW, ".slc-version"),
+      VERSION,
+    );
 
     // Configure selected tools by copying entire directories (dogfooding)
     for (const tool of tools) {

@@ -129,7 +129,7 @@ describe("trellis template constants", () => {
     expect(workflowMdTemplate).toContain("#");
   });
 
-  it("marketplace native workflow mirror matches the bundled workflow", () => {
+  it("keeps the upstream marketplace mirror untouched while slc extends its bundled workflow", () => {
     const repoRoot = fs.existsSync(path.join(process.cwd(), "marketplace"))
       ? process.cwd()
       : path.resolve(process.cwd(), "../..");
@@ -137,7 +137,8 @@ describe("trellis template constants", () => {
       path.join(repoRoot, "marketplace/workflows/native/workflow.md"),
       "utf-8",
     );
-    expect(marketplaceNative).toBe(workflowMdTemplate);
+    expect(marketplaceNative).not.toContain("prd_grill.py require");
+    expect(workflowMdTemplate).toContain("prd_grill.py require");
   });
 
   it("marketplace TDD workflow planning breadcrumbs include behavior gates", () => {

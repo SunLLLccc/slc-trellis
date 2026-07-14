@@ -1,28 +1,38 @@
 # Trellis PRD Grill
 
-Use this skill after brainstorming to pressure-test a completed `prd.md`. It is a planning quality gate, not an implementation step.
+Use this skill to pressure-test a completed `prd.md`. It is a planning quality gate, not an implementation step.
 
-## Contract
+## Start
 
-1. Read the active task's `prd.md`, `design.md`, and repository evidence.
-2. Compute a PRD digest (SHA-256 of the exact `prd.md` bytes) and record it in `task.json.prd_grill.input_digest`.
-3. Challenge assumptions, failure modes, security, operations, migration, observability, rollback, data contracts, and acceptance criteria.
-4. Ask one high-value question at a time, always with a recommendation and trade-off.
-5. Update the planning artifacts after every resolved answer.
-6. Repeat until no material unresolved risk remains.
-7. Compute the final PRD digest and record `task.json.prd_grill` with `status: passed`, `input_digest`, `output_digest`, and `completed_at`.
+Resolve the active task, read its PRD and repository evidence, then mark a complex review as required:
 
-You must not implement code, run implementation agents, or start Phase 2 while grilling the PRD.
+```bash
+{{PYTHON_CMD}} ./.trellis/scripts/prd_grill.py require <task-dir>
+```
 
-## Freshness Gate
+You must not implement code, run implementation agents, create the technical design, or start Phase 2 while grilling the PRD.
 
-Before implementation, recompute the PRD digest. If it differs from `output_digest`, mark the grill result `stale` and run this skill again. Missing grill state is equivalent to `pending` for complex tasks.
+## Pressure Test
 
-Lightweight tasks may skip this gate. Complex tasks must pass it unless the user explicitly records a reasoned override in the PRD.
+Build a coverage table for goal/value, actors/permissions, scope/exclusions, constraints/invariants, dependencies/compatibility, failure/recovery, observability, and acceptance criteria. Search the repository before asking questions. Ask one highest-risk question at a time with a recommendation and trade-off, then immediately update the same `prd.md`.
 
-## Exit Criteria
+Maintain `<task-dir>/research/prd-grill.md` with these headings:
 
-- Every important assumption is confirmed, rejected, or converted into an acceptance criterion.
-- Failure and rollback behavior is testable.
-- Requirements map to acceptance criteria without contradictions.
-- `prd_grill.status` is `passed` and its final digest matches the current PRD.
+- `## Coverage` — each branch and its resolved/blocking state
+- `## Evidence` — repository anchors and verified facts
+- `## Resolved Challenges` — decisions folded into `prd.md`
+- `## Remaining Risks` — non-blocking follow-ups only
+- `## User Confirmation` — explicit shared-understanding confirmation
+
+Do not create a second requirements document. The review is an audit record; `prd.md` remains authoritative.
+
+## Complete
+
+Run the lossless PRD convergence pass before recording success. After the user confirms shared understanding and no high-risk branch remains, record the final PRD digest:
+
+```bash
+{{PYTHON_CMD}} ./.trellis/scripts/prd_grill.py pass <task-dir>
+{{PYTHON_CMD}} ./.trellis/scripts/prd_grill.py status <task-dir> --json
+```
+
+The status command must report `passed`. If the PRD changes later it reports and persists `stale`; rerun this skill. Complex tasks cannot skip. A lightweight task may record an explicit user-declined skip with `prd_grill.py skip <task-dir> --lightweight`.

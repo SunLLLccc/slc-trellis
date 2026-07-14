@@ -22,3 +22,7 @@ const packageJson: PackageJson = JSON.parse(
 
 export const VERSION: string = packageJson.version;
 export const PACKAGE_NAME: string = packageJson.name;
+export const UPSTREAM_PROTOCOL_VERSION: string = VERSION.replace(
+  /-slc(?:\..*)?$/,
+  "",
+);
