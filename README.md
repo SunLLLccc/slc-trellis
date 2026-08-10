@@ -89,8 +89,6 @@ slctl companion export \
 - 序列化兼容、连接器依赖和部署检查
 - Test Harness、MiniCluster 与集成测试
 
-首版不承诺覆盖 Flink 2.x、完整 Flink SQL、批处理或 CDC 平台建设。
-
 ## 使用模板
 
 默认模板索引由独立仓库 [slc-trellis-marketplace](https://github.com/SunLLLccc/slc-trellis-marketplace) 维护。
